@@ -23,3 +23,9 @@ sudo useradd -m alee
 sudo useradd rpatel 
 
 echo "Successfully created users"
+
+mkdir /home/rpatel/project/homework
+mkdir /home/alee/project/homework
+mkdir /home/atanaka/project/homework
+
+touch /home/"${usernames[@]}"/homework1
