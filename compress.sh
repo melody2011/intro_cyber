@@ -16,8 +16,9 @@ if [[ ! -f $FILE ]]; then
     exit 1
 fi
 
-# TODO: COMPUTE THE MD5SUM HASH OF $FILE and store the output in $HASH
-
+# md5sum "$FILE" > "$HASH": COMPUTE THE MD5SUM HASH OF $FILE and store the output in $HASH
+echo "Computing MD5 hash..."
+md5sum "$FILE" | awk '{print $1}' > "$HASH"
 
 if [[ "$COMPRESSION" == GZIP ]]; then
     # TODO: COMPRESS $FILE USING GZIP
@@ -31,7 +32,7 @@ elif [[ "$COMPRESSION" == XZ ]]; then
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
     # TODO: COMPRESS $FILE USING BZIP2
     echo "compressing with bzip2"
-    Bzip2 $FILE
+    bzip2 "$FILE"
 
 elif [[ "$COMPRESSION" == ZIP ]]; then
     # TODO: COMPRESS $FILE to $ZIP USING ZIP
