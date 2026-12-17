@@ -26,20 +26,24 @@ if [[ "$COMPRESSION" == GZIP ]]; then
 elif [[ "$COMPRESSION" == XZ ]]; then
     # TODO: COMPRESS $FILE USING XZ
     echo "compressing with xz"
+    xz $FILE
 
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
     # TODO: COMPRESS $FILE USING BZIP2
     echo "compressing with bzip2"
+    Bzip2 $FILE
 
 elif [[ "$COMPRESSION" == ZIP ]]; then
     # TODO: COMPRESS $FILE to $ZIP USING ZIP
     echo "compressing with zip"
+    zip $ZIP $FILE
 
 elif [[ "$COMPRESSION" == TAR ]]; then
     # TODO: COMPRESS $FILE to $ARCHIVE USING TAR
     echo "compressing with tar"
+    tar -cvf $ARCHIVE $FILE
 
 else
     echo "ERROR: invalid compression format: $COMPRESSION"
     exit 1
-fi
+fi 
