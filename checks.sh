@@ -22,7 +22,7 @@ fi
 if [[ -f file.txt.md5 ]]; then
     echo "compress.sh hashed file.txt"
     echo "hello" > file.txt
-    OUTPUT=$(md5sum -c file.txt file.txt.md5 "$1" 2>&1)
+    OUTPUT=$(md5sum -c file.txt.md5 2>&1)
     if [[ "$OUTPUT" == *"OK"* ]]; then
         echo "compress.sh correctly computed hash"
     else

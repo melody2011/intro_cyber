@@ -18,7 +18,7 @@ fi
 
 # md5sum "$FILE" > "$HASH": COMPUTE THE MD5SUM HASH OF $FILE and store the output in $HASH
 echo "Computing MD5 hash..."
-md5sum "$FILE" | awk '{print $1}' > "$HASH"
+md5sum "$FILE" > "$HASH"
 
 if [[ "$COMPRESSION" == GZIP ]]; then
     # TODO: COMPRESS $FILE USING GZIP
@@ -42,7 +42,7 @@ elif [[ "$COMPRESSION" == ZIP ]]; then
 elif [[ "$COMPRESSION" == TAR ]]; then
     # TODO: COMPRESS $FILE to $ARCHIVE USING TAR
     echo "compressing with tar"
-    tar -cvf $ARCHIVE $FILE
+tar -czvf "$ARCHIVE" "$FILE"
 
 else
     echo "ERROR: invalid compression format: $COMPRESSION"
