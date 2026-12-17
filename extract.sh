@@ -1,172 +1,46 @@
 #!/bin/bash
-# Checks a script compress.sh
 
-echo "Checking gzip..."
-rm -f file.txt
-rm -f file.txt.md5
-rm -f file.txt.gz
-echo "hello" > file.txt
-OUTPUT=$(/bin/bash compress.sh file.txt GZIP "$1" 2>&1)
-if [[ -f file.txt.gz ]]; then
-    echo "compress.sh compressed file.txt"
-    rm -f file.txt
-    gunzip file.txt.gz
-    if grep -q hello file.txt; then
-        echo "decompressed file is correct"
-    else
-        echo "ERROR: decompressed file is incorrect"
-    fi
-else
-    echo "ERROR: compress.sh did not compress file.txt"
-fi
-if [[ -f file.txt.md5 ]]; then
-    echo "compress.sh hashed file.txt"
-    echo "hello" > file.txt
-    OUTPUT=$(md5sum -c file.txt file.txt.md5 "$1" 2>&1)
-    if [[ "$OUTPUT" == *"OK"* ]]; then
-        echo "compress.sh correctly computed hash"
-    else
-        echo "ERROR: compress.sh did not correctly compute hash"
-    fi
-else
-    echo "ERROR: compress.sh did not hash file.txt"
-fi
-rm -f file.md5
-rm -f file.txt
-rm -f file.txt.gz
+# This script takes an archive or compressed file and a hash file as input.
+# It decompresses/extracts the archive based on its extension. 
+# It then hashes the extracted file and checks whether the result equals the hash file.
 
-echo -e "\nChecking xz..."
-rm -f file.txt
-rm -f file.txt.md5
-rm -f file.txt.xz
-echo "hello" > file.txt
-OUTPUT=$(/bin/bash compress.sh file.txt XZ "$1" 2>&1)
-if [[ -f file.txt.xz ]]; then
-    echo "compress.sh compressed file.txt"
-    rm -f file.txt
-    xz -d file.txt.xz
-    if grep -q hello file.txt; then
-        echo "decompressed file is correct"
-    else
-        echo "ERROR: decompressed file is incorrect"
-    fi
-else
-    echo "ERROR: compress.sh did not compress file.txt"
-fi
-if [[ -f file.txt.md5 ]]; then
-    echo "compress.sh hashed file.txt"
-    echo "hello" > file.txt
-    OUTPUT=$(md5sum -c file.txt file.txt.md5 "$1" 2>&1)
-    if [[ "$OUTPUT" == *"OK"* ]]; then
-        echo "compress.sh correctly computed hash"
-    else
-        echo "ERROR: compress.sh did not correctly compute hash"
-    fi
-else
-    echo "ERROR: compress.sh did not hash file.txt"
-fi
-rm -f file.md5
-rm -f file.txt
-rm -f file.txt.xz
+ARCHIVE=$1
+FILE="${ARCHIVE%.*}"
+HASH=$2
 
-echo -e "\nChecking bzip2..."
-rm -f file.txt
-rm -f file.txt.md5
-rm -f file.txt.bz2
-echo "hello" > file.txt
-OUTPUT=$(/bin/bash compress.sh file.txt BZIP2 "$1" 2>&1)
-if [[ -f file.txt.bz2 ]]; then
-    echo "compress.sh compressed file.txt"
-    rm -f file.txt
-    bzip2 -d file.txt.bz2
-    if grep -q hello file.txt; then
-        echo "decompressed file is correct"
-    else
-        echo "ERROR: decompressed file is incorrect"
-    fi
-else
-    echo "ERROR: compress.sh did not compress file.txt"
+if [[ ! -f $ARCHIVE ]]; then
+    echo "ERROR: archive does not exist: $ARCHIVE"
+    exit 1
 fi
-if [[ -f file.txt.md5 ]]; then
-    echo "compress.sh hashed file.txt"
-    echo "hello" > file.txt
-    OUTPUT=$(md5sum -c file.txt file.txt.md5 "$1" 2>&1)
-    if [[ "$OUTPUT" == *"OK"* ]]; then
-        echo "compress.sh correctly computed hash"
-    else
-        echo "ERROR: compress.sh did not correctly compute hash"
-    fi
-else
-    echo "ERROR: compress.sh did not hash file.txt"
-fi
-rm -f file.md5
-rm -f file.txt
-rm -f file.txt.bz2
 
-echo -e "\nChecking zip..."
-rm -f file.txt
-rm -f file.txt.md5
-rm -f file.txt.zip
-echo "hello" > file.txt
-OUTPUT=$(/bin/bash compress.sh file.txt ZIP "$1" 2>&1)
-if [[ -f file.txt.zip ]]; then
-    echo "compress.sh compressed file.txt"
-    rm -f file.txt
-    unzip file.txt.zip
-    if grep -q hello file.txt; then
-        echo "decompressed file is correct"
-    else
-        echo "ERROR: decompressed file is incorrect"
-    fi
-else
-    echo "ERROR: compress.sh did not compress file.txt"
+if [[ ! -f $HASH ]]; then
+    echo "ERROR: hash does not exist: $HASH"
+    #exit 1
 fi
-if [[ -f file.txt.md5 ]]; then
-    echo "compress.sh hashed file.txt"
-    echo "hello" > file.txt
-    OUTPUT=$(md5sum -c file.txt file.txt.md5 "$1" 2>&1)
-    if [[ "$OUTPUT" == *"OK"* ]]; then
-        echo "compress.sh correctly computed hash"
-    else
-        echo "ERROR: compress.sh did not correctly compute hash"
-    fi
-else
-    echo "ERROR: compress.sh did not hash file.txt"
-fi
-rm -f file.md5
-rm -f file.txt
-rm -f file.txt.zip
 
-echo -e "\nChecking tar..."
-rm -f file.txt
-rm -f file.txt.md5
-rm -f file.txt.tar
-echo "hello" > file.txt
-OUTPUT=$(/bin/bash compress.sh file.txt TAR "$1" 2>&1)
-if [[ -f file.txt.tar ]]; then
-    echo "compress.sh compressed file.txt"
-    rm -f file.txt
-    tar -xzf file.txt.tar
-    if grep -q hello file.txt; then
-        echo "decompressed file is correct"
-    else
-        echo "ERROR: decompressed file is incorrect"
-    fi
+if [[ "$ARCHIVE" == *.gz ]]; then
+    # TODO: DECOMPRESS $ARCHIVE USING GZIP
+    echo "decompressing with gzip"
+    gunzip $ARCHIVE
+elif [[ "$ARCHIVE" == *.xz ]]; then
+    # TODO: DECOMPRESS $ARCHIVE USING XZ
+    echo "decompressing with xz"
+
+elif [[ "$ARCHIVE" == *.bz2 ]]; then
+    # TODO: DECOMPRESS $ARCHIVE USING BZIP2
+    echo "decompressing with bzip2"
+
+elif [[ "$ARCHIVE" == *.zip ]]; then
+    # TODO: DECOMPRESS $ARCHIVE USING ZIP
+    echo "decompressing with zip"
+
+elif [[ "$ARCHIVE" == *.tar ]]; then
+    # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
+    echo "decompressing with tar"
+
 else
-    echo "ERROR: compress.sh did not compress file.txt"
+    echo "ERROR: invalid archive format: $ARCHIVE"
+    exit 1
 fi
-if [[ -f file.txt.md5 ]]; then
-    echo "compress.sh hashed file.txt"
-    echo "hello" > file.txt
-    OUTPUT=$(md5sum -c file.txt file.txt.md5 "$1" 2>&1)
-    if [[ "$OUTPUT" == *"OK"* ]]; then
-        echo "compress.sh correctly computed hash"
-    else
-        echo "ERROR: compress.sh did not correctly compute hash"
-    fi
-else
-    echo "ERROR: compress.sh did not hash file.txt"
-fi
-rm -f file.md5
-rm -f file.txt
-rm -f file.txt.tar
+
+# TODO: COMPUTE THE MD5SUM HASH OF $FILE AND COMPARE IT TO HASH
